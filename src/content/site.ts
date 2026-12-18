@@ -1,0 +1,402 @@
+// Every word and number on the site comes from this file.
+// Rules (see CONTENT.md): no em dashes, no invented facts, every metric has a
+// source and a date. A fact that isn't known is left out.
+
+export type Source = { source: string; date: string };
+
+/** How a number counts up or down when it scrolls into view. */
+export type Count = {
+  from: number;
+  to: number;
+  /** Appended as is, so include the space: " ms", "%". */
+  unit?: string;
+  prefix?: string;
+  decimals?: number;
+};
+
+export type Metric = Source & {
+  label: string;
+  /** Printed before the number, as in "Sized for 2,500 sites". */
+  pre?: string;
+  before?: string;
+  after: string;
+  /** What a screen reader hears instead of the animated number. */
+  spoken: string;
+  count?: Count;
+};
+
+export type Image = { src: string; alt: string; origin: string; width: number; height: number };
+
+export type Project = {
+  name: string;
+  /** Months, for the line under the name and the order. */
+  dates: string;
+  status: "live" | "wip" | "done";
+  line: string;
+  /** How it is built, in one or two sentences. Only /projects shows it. */
+  detail?: string;
+  stack: string;
+  href?: string;
+  repo?: string;
+  metrics: Metric[];
+  image?: Image;
+  /** The picture that follows the cursor over the name. Decoration, so no alt. */
+  preview?: Omit<Image, "alt">;
+  /** Older or smaller work: left off home, one short entry each on /projects. */
+  earlier?: boolean;
+  /** Who it was for, in a word or two. */
+  where?: string;
+};
+
+/**
+ * One resume line. `text` marks the words to set bold with **double stars**,
+ * as the resume does, so a recruiter skimming the bold reads the whole job.
+ */
+export type WorkItem = {
+  text: string;
+  metrics: Metric[];
+};
+
+const resume = (date: string): Source => ({ source: "Resume", date });
+
+export const person = {
+  name: "Jacob Klymenko",
+  role: "Full stack software engineer",
+  line: "Full stack software engineer.",
+  location: "Greater Seattle area",
+  /** Both ends, with a lean to the backend. Every term is on the resume. */
+  focus:
+    "I work on both ends: Flutter and React up front, Python, Go and PostgreSQL behind, running on Azure and Docker. The backend is my favorite part.",
+  email: "klymenkojacob@gmail.com",
+  /** nginx.conf sends the old address, /jacob_klymenko_resume.pdf, here. */
+  resume: "/resume.pdf",
+  /** Search results and link previews. */
+  description:
+    "Full stack software engineer in the Greater Seattle area, working in Flutter, React, Python, Go, PostgreSQL and Azure. Experience, projects and resume.",
+};
+
+/** Icons in the hero, with their words in the top bar and in Contact. */
+export const links = [
+  { name: "Resume", href: person.resume, icon: "resume" },
+  { name: "Email", href: `mailto:${person.email}`, icon: "email" },
+  { name: "LinkedIn", href: "https://linkedin.com/in/jacob-kly", icon: "linkedin" },
+  { name: "GitHub", href: "https://github.com/jacobkly", icon: "github" },
+] as const;
+
+export const now = {
+  org: "Junt Industries",
+  orgHref: "https://www.juntindustries.com/",
+  product: "OnSight",
+  productHref: "https://onsiterealestate.com/",
+  role: "Full Stack Software Engineer",
+  dates: "Sep 2025 to now",
+  where: "Remote",
+  /** The line above the four systems in work.items. */
+  building: "Building OnSight, a real estate platform for agents.",
+};
+
+// The resume's bullets, cut to one plain sentence each and in the resume's
+// order. The resume has the details.
+export const work: {
+  items: WorkItem[];
+  intern: { role: string; dates: string; where: string; points: string[] };
+} = {
+  items: [
+    {
+      text: "Built a **multi-tenant hosting platform** on Azure that runs each agent's website in its own Nginx container, with custom domains and automatic TLS.",
+      metrics: [
+        {
+          pre: "Sized for",
+          label: "sites on 250 VMs",
+          after: "2,500",
+          spoken: "Sized for 2,500 sites on 250 virtual machines.",
+          count: { from: 0, to: 2500 },
+          ...resume("Dec 2026"),
+        },
+        {
+          label: "from click to production",
+          after: "~34 s",
+          spoken: "About 34 seconds from click to production.",
+          ...resume("Dec 2026"),
+        },
+      ],
+    },
+    {
+      text: "Built a **marketing automation engine**: a drag-and-drop campaign builder in Flutter, with branches, A/B splits and multi-day waits run on Azure Service Bus.",
+      metrics: [],
+    },
+    {
+      text: "Built the **CRM** in Flutter for web and mobile from one codebase, and the brokerage **back office** behind it: commissions, a double-entry ledger and e-sign.",
+      metrics: [],
+    },
+    {
+      text: "Built the **distributed job service** every product on the platform runs on, using Azure Service Bus for VM provisioning, site deploys, email and campaign steps.",
+      metrics: [],
+    },
+  ],
+  intern: {
+    role: "Software Engineer Intern",
+    dates: "Jun to Sep 2025",
+    where: "Phoenix, AZ",
+    points: [
+      "Designed the original **Azure architecture** (App Service, Functions, Service Bus, Application Gateway, VNet) that the OnSight platform grew from.",
+      "Built the platform's first product, a **Zillow-style home app**, with FastAPI and PostgreSQL behind a Flutter client.",
+    ],
+  },
+};
+
+/**
+ * Newest first by start date, with Klyvi on top: it is live and ongoing. Start
+ * dates are each repo's first commit, or the resume's where it has one.
+ * Klybite's line names a county only once its data is in.
+ */
+export const projects: Project[] = [
+  {
+    name: "Klyvi",
+    where: "Own product",
+    dates: "Jul 2025 to now",
+    status: "live",
+    line: "Tells you what to watch tonight and why it picked it, and tracks what you've watched, down to the season.",
+    detail:
+      "A Go API and a Next.js client around a tiered recommender with MMR diversity reranking. Both run in Docker on my home server, reachable only through a Cloudflare Tunnel.",
+    stack: "Go, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, Cloudflare Tunnel",
+    href: "https://klyvi.net",
+    image: {
+      src: "/klyvi.jpg",
+      alt: "Klyvi's home page: the headline \"Stop scrolling. Start watching.\" above a row of movie posters.",
+      origin: "Screenshot of klyvi.net, taken 2026-12-17. Posters belong to their studios.",
+      width: 1200,
+      height: 750,
+    },
+    preview: {
+      src: "/previews/klyvi.webp",
+      origin: "Screenshot of klyvi.net/explore, taken 2026-12-18. Posters belong to their studios.",
+      width: 800,
+      height: 500,
+    },
+    metrics: [
+      {
+        label: "search",
+        before: "2.2 s",
+        after: "52 ms",
+        spoken: "Search went from 2.2 seconds to 52 milliseconds.",
+        count: { from: 2200, to: 52, unit: " ms" },
+        ...resume("Dec 2026"),
+      },
+      {
+        label: "feed rerank",
+        before: "14.4 s",
+        after: "28 ms",
+        spoken: "Feed reranking went from 14.4 seconds to 28 milliseconds.",
+        count: { from: 14400, to: 28, unit: " ms" },
+        ...resume("Dec 2026"),
+      },
+      {
+        label: "Find page requests",
+        before: "31",
+        after: "1",
+        spoken: "The Find page went from 31 API requests to 1.",
+        count: { from: 31, to: 1 },
+        ...resume("Dec 2026"),
+      },
+      {
+        label: "recall@10 over genre-only",
+        after: "+75%",
+        spoken: "Recall at 10 is 75 percent higher than genre-only recommendations.",
+        count: { from: 0, to: 75, unit: "%", prefix: "+" },
+        ...resume("Dec 2026"),
+      },
+    ],
+  },
+  // No picture until the ministry approves one (CONTENT.md).
+  {
+    name: "Set Aflame Ministries",
+    where: "Ministry",
+    dates: "Dec 2026",
+    status: "wip",
+    line: "A website designed to connect people to a Christian ministry that plants churches overseas. It tells its story through block print art, starting in the dark and getting warmer as you scroll.",
+    detail:
+      "Every illustration is a block print drawn by code, and the build stops if a photo still holds location data, to protect the people in it.",
+    stack: "Astro, TypeScript, GSAP, Python",
+    repo: "https://github.com/jacobkly/setaflameministries",
+    metrics: [],
+  },
+  {
+    name: "Klybite",
+    where: "Own product",
+    dates: "Nov 2026",
+    status: "wip",
+    line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with King and Snohomish counties.",
+    detail:
+      "A daily Python pipeline turns each county's public records into one open A to D rating, so places can be compared across counties. Every number links back to its source.",
+    stack: "Python, FastAPI, PostgreSQL, PostGIS, Docker",
+    repo: "https://github.com/jacobkly/klybite",
+    preview: {
+      src: "/previews/klybite.webp",
+      origin: "Screenshot of Klybite on its test data, taken 2026-12-18. Map by OpenFreeMap, data from OpenStreetMap.",
+      width: 800,
+      height: 500,
+    },
+    metrics: [],
+  },
+  {
+    name: "SBC South Youth",
+    where: "My church",
+    dates: "Sep 2026 to now",
+    status: "live",
+    line: "The finance platform and leader portal my church's youth ministry runs on every day. Reimbursements go from receipt photo to approval to report, and leaders manage events, photos and attendance.",
+    detail:
+      "Every permission is enforced inside Postgres across 6 stacked roles, with separation of duties on approvals and an append-only audit trail written by triggers, all tested with pgTAP in CI.",
+    stack: "Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL",
+    repo: "https://github.com/jacobkly/sbc-south-youth",
+    preview: {
+      src: "/previews/sbc-south-youth.webp",
+      origin: "Screenshot of the public sign-in page, taken 2026-12-18.",
+      width: 800,
+      height: 500,
+    },
+    metrics: [],
+  },
+  {
+    name: "UHealth",
+    where: "UHackathon",
+    dates: "May 2025",
+    status: "done",
+    line: "A CNN that screens chest X-rays for pneumonia, with a web app where clinicians upload a scan and get a prediction. 2nd of 17 teams at UHackathon.",
+    stack: "Python, TensorFlow, Streamlit, SQLite",
+    repo: "https://github.com/NickJordan-BE/UHealth",
+    preview: {
+      src: "/previews/uhealth.webp",
+      origin: "Chest X-ray from the previous site's project card.",
+      width: 800,
+      height: 500,
+    },
+    metrics: [
+      {
+        label: "accuracy on 5,000+ X-rays",
+        after: "92%",
+        spoken: "92 percent accuracy on more than 5,000 chest X-rays.",
+        count: { from: 0, to: 92, unit: "%" },
+        source: "Resume and the previous site",
+        date: "May 2025",
+      },
+    ],
+  },
+  // Earlier work. Dates and stacks are from LinkedIn and the previous site,
+  // checked against the repos' commits. A project without a public repo has no
+  // link.
+  {
+    name: "Grocery Store Management System",
+    where: "University of Washington",
+    dates: "Feb to Mar 2025",
+    earlier: true,
+    status: "done",
+    line: "A full stack transaction system for a grocery store, on a SQL Server schema normalized to 4NF.",
+    stack: "TypeScript, React, Node.js, Microsoft SQL Server",
+    metrics: [],
+  },
+  {
+    name: "UMarket",
+    where: "Tech Startup Club",
+    dates: "Jan to Apr 2025",
+    earlier: true,
+    status: "done",
+    line: "A marketplace for UW Tacoma students, built as 4 microservices.",
+    detail:
+      "As backend lead I led 9 backend developers, and designed the Supabase PostgreSQL schema and the Google OAuth 2.0 sign-in.",
+    stack: "TypeScript, React, Node.js, Express, PostgreSQL, Supabase, Docker, AWS S3",
+    repo: "https://github.com/TechStartupClub/UMarket",
+    metrics: [],
+  },
+  {
+    name: "UWealth",
+    dates: "Sep to Dec 2024",
+    earlier: true,
+    status: "done",
+    line: "A personal finance dashboard with sign-in, live stock prices from the Alpha Vantage API and watchlists.",
+    stack: "JavaScript, React, Node.js, Express, PostgreSQL",
+    metrics: [],
+  },
+  {
+    name: "Christmas Trivia Maze",
+    where: "University of Washington",
+    dates: "Sep to Dec 2024",
+    earlier: true,
+    status: "done",
+    line: "A maze game where every door opens with a trivia question. I led the front end on a team of three.",
+    stack: "Java, Java Swing, SQLite",
+    repo: "https://github.com/jacobkly/christmas-trivia-maze",
+    metrics: [],
+  },
+  {
+    name: "Derivatives Calculator",
+    dates: "Jun to Aug 2024",
+    earlier: true,
+    status: "done",
+    line: "Works out symbolic derivatives, reading each expression with the Shunting Yard algorithm.",
+    stack: "Java, JUnit",
+    repo: "https://github.com/jacobkly/derivatives-calculator",
+    metrics: [],
+  },
+];
+
+export const research = {
+  title: "Mind the Attack",
+  role: "Co-author",
+  position: "Software Engineer Researcher",
+  org: "University of Washington",
+  dates: "Jan to Jun 2025",
+  venue: "ACM TOSEM",
+  year: "2025",
+  line: "A systematic mapping study of 185 primary studies on UAV software security.",
+  href: "https://doi.org/10.1145/3860892",
+};
+
+/** Both degrees, newest first. */
+export const education = [
+  {
+    name: "University of Washington Tacoma",
+    degree: "B.S. Computer Science and Systems",
+    year: "2025",
+    note: "GPA 3.94.",
+  },
+  {
+    name: "Highline College",
+    degree: "Associate of Arts",
+    year: "2023",
+    note: "GPA 4.0, President's Honor Roll.",
+  },
+];
+
+/**
+ * Skills as plain text, not pills, in the order a full stack resume is read:
+ * languages, both ends, then what they run on. Only terms from the resume's
+ * Skills section that the work on this page backs up.
+ */
+export const skills = {
+  ...resume("Dec 2026"),
+  groups: [
+    { name: "Languages", items: "Python, Go, TypeScript, JavaScript, SQL, Dart, Java, HTML/CSS" },
+    { name: "Backend and data", items: "FastAPI, chi, Node.js, REST APIs, PostgreSQL, Supabase" },
+    { name: "Frontend", items: "React, Next.js, Flutter, Tailwind CSS" },
+    {
+      name: "Cloud and infrastructure",
+      items: "Azure (VMs, App Service, Functions, Service Bus, Application Gateway, VNet), Docker, Nginx, Cloudflare Tunnel, GitHub Actions",
+    },
+    { name: "Testing", items: "pytest, Vitest, pgTAP" },
+    {
+      name: "Architecture",
+      items: "Distributed systems, event-driven architecture, transactional outbox, idempotency, caching",
+    },
+  ],
+};
+
+export const contact = {
+  line: "The fastest way to reach me is email.",
+};
+
+export const statusLabel: Record<Project["status"], string> = {
+  live: "Live",
+  wip: "In progress",
+  done: "Finished",
+};

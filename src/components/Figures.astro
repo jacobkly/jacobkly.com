@@ -1,0 +1,42 @@
+---
+// Figures as short lines of their own: "Sized for 2,500 sites", "Search from
+// 2.2 s to 52 ms". Screen readers skip the words around a number and hear the
+// metric's `spoken` sentence once instead.
+import Count from "./Count.astro";
+import type { Metric } from "../content/site";
+
+interface Props {
+  metrics: Metric[];
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function around(m: Metric): { before: string; after: string } {
+  if (m.before) return { before: `${cap(m.label)} from ${m.before} to`, after: "" };
+  return { before: m.pre ?? "", after: m.label };
+}
+
+const lines = Astro.props.metrics.map((metric) => ({ metric, ...around(metric) }));
+---
+
+{
+  lines.length > 0 && (
+    <ul>
+      {lines.map(({ metric, before, after }) => (
+        <li>
+          {before && <span aria-hidden="true">{before} </span>}
+          <Count metric={metric} class="figure" trailing={!after} />
+          {after && <span aria-hidden="true"> {after}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  /* A number never parts from its unit, even mid-count. */
+  .figure {
+    font-weight: var(--weight-bold);
+    white-space: nowrap;
+  }
+</style>

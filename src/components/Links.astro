@@ -1,0 +1,80 @@
+---
+// Some of the four links, each an icon with its word. In the top bar of a page
+// the words wait for a tablet; on phones the icons stand alone, named for
+// screen readers.
+import Icon from "./Icon.astro";
+import { links } from "../content/site";
+
+interface Props {
+  names: (typeof links)[number]["name"][];
+  /** Icons only on phones. */
+  compact?: boolean;
+}
+
+const { names, compact = false } = Astro.props;
+---
+
+<ul class:list={["links", compact && "compact"]}>
+  {
+    links
+      .filter((l) => names.includes(l.name))
+      .map((l) => (
+        <li>
+          <a href={l.href}>
+            <Icon name={l.icon} /> <span>{l.name}</span>
+          </a>
+        </li>
+      ))
+  }
+</ul>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+
+  span {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline);
+    text-decoration-color: var(--fg-muted);
+    text-underline-offset: var(--underline-offset);
+    transition: text-decoration-color var(--dur-hover) var(--ease-out);
+  }
+
+  a:hover span {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--underline-hover);
+  }
+
+  @media (max-width: 767px) {
+    .compact {
+      gap: 0;
+    }
+
+    .compact a {
+      position: relative;
+      justify-content: center;
+      min-width: var(--tap);
+    }
+
+    /* Still read out, no longer drawn. */
+    .compact span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

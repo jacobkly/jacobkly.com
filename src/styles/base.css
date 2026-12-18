@@ -1,0 +1,196 @@
+/* Shared reset, then the parts every page is made of. No raw colours, fonts or
+   sizes here: every value comes from tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--root-size);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root:not([data-still]) {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* A link is underlined in grey; pointed at, the line turns orange and thickens. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline);
+  text-decoration-color: var(--fg-muted);
+  text-underline-offset: var(--underline-offset);
+  transition: text-decoration-color var(--dur-hover) var(--ease-out);
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: var(--underline-hover);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  z-index: var(--z-skip);
+  padding: var(--space-2) var(--space-3);
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* The page: one column, top to bottom. Phones first: 375. */
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* The top line of a page: the name on home, the page's title elsewhere. */
+.name {
+  font-size: var(--step-name);
+  font-weight: var(--weight-name);
+  line-height: var(--leading-name);
+  letter-spacing: var(--tracking-name);
+}
+
+/* Sections: a hairline, the label, then the entries. */
+.section {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-5);
+  margin-block-end: var(--section-gap);
+  border-block-start: var(--rule) solid var(--line-color);
+}
+
+.label {
+  font-size: var(--step-0);
+  font-weight: var(--weight-bold);
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* An entry: a bold title, a grey line of when and where, then the text. */
+.entry {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.title {
+  font-size: var(--step-1);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.meta {
+  margin-block-start: calc(-1 * var(--space-2));
+  color: var(--fg-muted);
+}
+
+/* Monitor: labels in their own column, the entries beside them. */
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+}
+
+/* Motion. The inline head script sets data-motion="pending" when JavaScript
+   runs and motion is on. Intro elements wait hidden until motion.ts takes over,
+   and a safety timeout flips the page to "off" so nothing stays hidden. */
+:root[data-motion="pending"] [data-intro] {
+  opacity: 0;
+}
+
+:root[data-still] *,
+:root[data-still] *::before,
+:root[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}

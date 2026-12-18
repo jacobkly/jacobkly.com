@@ -1,0 +1,42 @@
+---
+// The top of every page but home: the name leads home, the resume and email
+// stay one tap away, and the page's title is set like the name on home.
+import Links from "./Links.astro";
+import { person } from "../content/site";
+
+interface Props {
+  title: string;
+}
+---
+
+<header>
+  <div class="bar">
+    <a class="home" href="/">{person.name}</a>
+    <Links names={["Resume", "Email"]} compact />
+  </div>
+  <h1 class="name">{Astro.props.title}</h1>
+</header>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-4) var(--section-gap);
+  }
+
+  /* Level with the theme button in the corner, and clear of it: the room on the
+     right goes once the window is wide enough for the button to sit outside
+     the column. */
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap);
+    padding-inline-end: clamp(0px, calc(var(--tap) - (100vw - var(--page-max)) / 2), var(--tap));
+  }
+
+  .home {
+    font-weight: var(--weight-bold);
+  }
+</style>

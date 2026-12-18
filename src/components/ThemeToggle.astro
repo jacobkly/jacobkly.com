@@ -1,0 +1,67 @@
+---
+// One button between dark, the default, and light. The icon shows what a press
+// gives: a sun in the dark, a moon in the light. CSS picks the icon and its
+// label from data-theme on <html>, which Base.astro's head script sets before
+// first paint, so nothing flashes and there is no state to keep in step.
+// Hidden without JavaScript, where the page stays dark.
+import Icon from "./Icon.astro";
+---
+
+<button type="button" class="toggle" data-theme-toggle>
+  <span class="to-light"><Icon name="sun" /><span class="sr-only">Switch to light theme</span></span>
+  <span class="to-dark"><Icon name="moon" /><span class="sr-only">Switch to dark theme</span></span>
+</button>
+
+<style>
+  /* The top right corner. On phones it lines up with the text's edge; from
+     tablets up it sits in the window's own corner, so it doesn't read as a
+     fifth icon in the column of links. */
+  .toggle {
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-end: calc(var(--gutter) + var(--tap-pull));
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    color: var(--fg-muted);
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  .toggle:hover {
+    color: var(--fg);
+  }
+
+  @media (min-width: 768px) {
+    .toggle {
+      inset-inline-end: var(--space-4);
+    }
+  }
+
+  .to-dark,
+  :global(:root[data-theme="light"]) .to-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="light"]) .to-dark {
+    display: block;
+  }
+
+  :global(html:not(.js)) .toggle {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
+    button.addEventListener("click", () => {
+      const light = root.getAttribute("data-theme") !== "light";
+      if (light) root.setAttribute("data-theme", "light");
+      else root.removeAttribute("data-theme");
+      try {
+        localStorage.setItem("color-theme", light ? "light" : "dark");
+      } catch {}
+    });
+  }
+</script>

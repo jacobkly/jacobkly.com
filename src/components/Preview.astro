@@ -1,0 +1,57 @@
+---
+// The box for the picture that follows the cursor over a project's name. Put it
+// on any page whose links carry data-preview; src/scripts/preview.ts does the rest.
+---
+
+<div class="preview" data-preview-box aria-hidden="true"></div>
+
+<style>
+  /* The picture that follows the cursor over a project's name (preview.ts puts
+     the images in). Off until then, and never there on touch screens. */
+  .preview {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: var(--z-preview);
+    width: var(--preview);
+    aspect-ratio: var(--preview-ratio);
+    overflow: hidden;
+    border: var(--rule) solid var(--line-color);
+    background: var(--bg);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-hover) var(--ease-out),
+      visibility var(--dur-hover);
+  }
+
+  .preview[data-on] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .preview :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+
+  .preview :global(img[data-on]) {
+    visibility: inherit;
+  }
+
+  @media (hover: none) {
+    .preview {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { previews } from "../scripts/preview";
+
+  previews();
+</script>

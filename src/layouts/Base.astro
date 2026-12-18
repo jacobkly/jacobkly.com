@@ -1,0 +1,96 @@
+---
+// The shell of every page: head, theme button, the column and the footer.
+import "@fontsource-variable/libre-franklin/index.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { person } from "../content/site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Only for pages that aren't a place of their own, such as the 404. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+/** Made by scripts/share-image.mjs. */
+const share = { src: new URL("/og.png", Astro.site).href, alt: `${person.name}. ${person.line}` };
+const home = Astro.url.pathname === "/";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={share.src} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={share.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Runs before first paint. Dark is the default; light comes from the
+      // button's last pick, or from ?theme=light for a look at it. Motion is on
+      // for everyone unless the URL has ?still.
+      (function () {
+        var d = document.documentElement;
+        var query = new URLSearchParams(location.search);
+        var theme = query.get("theme");
+        try {
+          theme = theme || localStorage.getItem("color-theme");
+        } catch (e) {}
+        if (theme === "light") d.setAttribute("data-theme", "light");
+        d.classList.add("js");
+        if (query.has("still")) {
+          d.setAttribute("data-still", "");
+          d.setAttribute("data-motion", "off");
+          return;
+        }
+        d.setAttribute("data-motion", "pending");
+        setTimeout(function () {
+          if (d.getAttribute("data-motion") === "pending") d.setAttribute("data-motion", "off");
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <ThemeToggle />
+    <div class="page">
+      <slot />
+      <footer class="foot">
+        <p>
+          &copy; {year}{" "}{home ? person.name : <a href="/">{person.name}</a>}. {person.location}.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .foot {
+    max-width: var(--measure);
+    padding-block-end: var(--space-7);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .foot {
+      margin-inline-start: calc(var(--label-col) + var(--space-6));
+    }
+  }
+</style>

@@ -1,41 +1,29 @@
 {
   "name": "jacobkly.com",
-  "version": "0.1.0",
+  "type": "module",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "next dev --turbopack -p 4000",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "astro dev --port 4000",
+    "typecheck": "astro check",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:design": "node scripts/check-design.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "build": "npm run typecheck && npm run check:contrast && astro build && npm run check:site && npm run check:design",
+    "share-image": "node scripts/share-image.mjs",
+    "preview": "astro preview --port 4001"
   },
   "dependencies": {
-    "@radix-ui/react-avatar": "^1.1.10",
-    "@radix-ui/react-icons": "^1.3.2",
-    "@radix-ui/react-slot": "^1.2.3",
-    "@radix-ui/react-tabs": "^1.1.12",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.40.0",
-    "lucide-react": "^0.511.0",
-    "next": "^15.5.18",
-    "next-themes": "^0.4.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-markdown": "^10.1.0",
-    "tailwind-merge": "^3.3.0",
-    "zod": "^3.25.34"
+    "@fontsource-variable/libre-franklin": "^5.3.1",
+    "astro": "^7.5.2",
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4.1.8",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9",
-    "eslint-config-next": "^15.5.18",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.8",
-    "typescript": "^5"
+    "@astrojs/check": "^0.9.12",
+    "impeccable": "^4.13.16",
+    "typescript": "^6.0.3"
   }
 }

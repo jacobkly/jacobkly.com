@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import PageTop from "../components/PageTop.astro";
+import { person } from "../content/site";
+---
+
+<Base title={`Page not found | ${person.name}`} description="There is no page at this address." noindex>
+  <PageTop title="Not found" />
+  <main id="main" class="entry">
+    <p>There is no page at this address. It may have moved when I rebuilt the site.</p>
+    <p>Try <a href="/">the home page</a> or <a href="/projects/">all projects</a>.</p>
+  </main>
+</Base>
+
+<style>
+  main {
+    margin-block-end: var(--section-gap);
+  }
+
+  /* Monitor: in line with the entries of the other pages, and the footer. */
+  @media (min-width: 1024px) {
+    main {
+      margin-inline-start: calc(var(--label-col) + var(--space-6));
+    }
+  }
+</style>

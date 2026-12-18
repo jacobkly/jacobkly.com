@@ -1,0 +1,80 @@
+---
+// One project. Home shows the name, the line, two figures and the picture if
+// there is one. `full` is /projects: how it is built, every figure and the
+// stack. Earlier work is smaller, with its name at body size.
+import Figures from "./Figures.astro";
+import { statusLabel, type Project } from "../content/site";
+
+interface Props {
+  project: Project;
+  full?: boolean;
+}
+
+const { project: p, full = false } = Astro.props;
+const href = p.href ?? p.repo;
+const image = full ? undefined : p.image;
+const meta = [p.where, p.dates, statusLabel[p.status]].filter(Boolean).join(", ");
+/** Home shows at most two figures; /projects has the rest. */
+const metrics = full ? p.metrics : p.metrics.slice(0, 2);
+---
+
+<article class:list={["entry", image && "feature", p.earlier && "earlier"]}>
+  <h3 class="title">{href ? <a href={href} data-preview={p.preview?.src}>{p.name}</a> : p.name}</h3>
+  <p class="meta">{meta}</p>
+  <p>{p.line}</p>
+  {full && p.detail && <p>{p.detail}</p>}
+  <Figures metrics={metrics} />
+  {full && <p class="stack">Built with {p.stack}.</p>}
+  {
+    image && (
+      <img
+        class="shot"
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+</article>
+
+<style>
+  .stack {
+    color: var(--fg-muted);
+  }
+
+  .earlier {
+    gap: var(--space-2);
+  }
+
+  .earlier .title {
+    font-size: var(--step-0);
+    letter-spacing: normal;
+  }
+
+  .earlier .meta {
+    margin-block-start: 0;
+  }
+
+  .shot {
+    width: 100%;
+    margin-block-start: var(--space-2);
+    border: var(--rule) solid var(--line-color);
+  }
+
+  /* The picture runs the full width of the entries while the text keeps its
+     measure. */
+  .feature {
+    max-width: none;
+  }
+
+  .feature > * {
+    max-width: var(--measure);
+  }
+
+  .feature > .shot {
+    max-width: none;
+  }
+</style>

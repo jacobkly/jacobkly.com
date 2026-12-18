@@ -1,0 +1,41 @@
+---
+// Every project: the recent ones in full, the earlier ones short.
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import PageTop from "../components/PageTop.astro";
+import Preview from "../components/Preview.astro";
+import Project from "../components/Project.astro";
+import { person, projects } from "../content/site";
+
+const groups = [
+  { id: "recent-h", label: "Recent", list: projects.filter((p) => !p.earlier) },
+  { id: "earlier-h", label: "Earlier", list: projects.filter((p) => p.earlier) },
+];
+---
+
+<Base
+  title={`Projects | ${person.name}`}
+  description={`Projects by ${person.name}: what each one does, when it was built and what it is built with.`}
+>
+  <PageTop title="Projects" />
+  <main id="main">
+    {
+      groups.map((g) => (
+        <section class="section" aria-labelledby={g.id}>
+          <h2 class="label" id={g.id}>{g.label}</h2>
+          <div class="entries">
+            {g.list.map((p) => <Project project={p} full />)}
+          </div>
+        </section>
+      ))
+    }
+    <Contact />
+  </main>
+  <Preview />
+</Base>
+
+<script>
+  import { startMotion, counters } from "../scripts/motion";
+
+  startMotion(() => counters());
+</script>

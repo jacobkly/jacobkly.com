@@ -1,0 +1,23 @@
+---
+// How to reach him. Home and /projects both end on it.
+import Links from "./Links.astro";
+import { contact, person } from "../content/site";
+---
+
+<section class="section" aria-labelledby="contact-h">
+  <h2 class="label" id="contact-h">Contact</h2>
+  <div class="entry">
+    <p>{contact.line}</p>
+    <p class="email"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <Links names={["Resume", "LinkedIn", "GitHub"]} />
+  </div>
+</section>
+
+<style>
+  .email {
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    overflow-wrap: anywhere;
+  }
+</style>

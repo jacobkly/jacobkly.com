@@ -1,28 +1,9 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules/
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage/
-
-# next.js
-/.next/
-/out/
-/build/
-
-# Turbopack (if used)
+# build output
 /dist/
-.turbo/
-
-# Tailwind
-.tailwind-cache/
+/.astro/
 
 # environment
 .env*
@@ -30,26 +11,20 @@
 
 # logs
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
 
 # OS
 .DS_Store
 
 # Typescript
 *.tsbuildinfo
-next-env.d.ts
-
-# vercel
-.vercel/
-
-# misc
-*.pem
 
 # IDEs
 .vscode/
 .idea/
 *.sw?
 
+# misc
+*.pem
+
+# working notes stay local
 docs/

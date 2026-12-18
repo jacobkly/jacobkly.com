@@ -1,0 +1,70 @@
+---
+// A number that counts from its start value to the printed value on scroll.
+// The printed value is the finished state; screen readers get `spoken` instead.
+import type { HTMLAttributes } from "astro/types";
+import type { Metric } from "../content/site";
+
+interface Props extends HTMLAttributes<"span"> {
+  metric: Metric;
+  /**
+   * The number ends its line. Keep room after it for the wider of its start
+   * and finished values, so a number that counts down never pushes the line
+   * onto a second one. The spare room trails the number, where it can't be seen.
+   */
+  trailing?: boolean;
+}
+
+// The rest carries the parent's scope attribute, so its styles reach this span.
+const { metric, trailing = false, ...rest } = Astro.props;
+const c = metric.count;
+// The start value as motion.ts prints it.
+const start =
+  c &&
+  (c.prefix ?? "") +
+    c.from.toLocaleString("en-US", { minimumFractionDigits: c.decimals ?? 0, maximumFractionDigits: c.decimals ?? 0 }) +
+    (c.unit ?? "");
+---
+
+<span {...rest}>
+  {
+    c && trailing ? (
+      <span class="count" aria-hidden="true">
+        <span
+          class="count-now"
+          data-count
+          data-from={c.from}
+          data-to={c.to}
+          data-unit={c.unit}
+          data-prefix={c.prefix}
+          data-decimals={c.decimals}>{metric.after}</span
+        ><span class="count-room">{metric.after}</span><span class="count-room">{start}</span>
+      </span>
+    ) : (
+      <span
+        aria-hidden="true"
+        data-count={c ? "" : undefined}
+        data-from={c?.from}
+        data-to={c?.to}
+        data-unit={c?.unit}
+        data-prefix={c?.prefix}
+        data-decimals={c?.decimals}>{metric.after}</span>
+    )
+  }<span class="sr-only">{metric.spoken}</span>
+</span>
+
+<style>
+  .count {
+    display: inline-grid;
+  }
+
+  .count-now,
+  .count-room {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .count-room {
+    visibility: hidden;
+    user-select: none;
+  }
+</style>

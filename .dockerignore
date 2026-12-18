@@ -1,8 +1,6 @@
 .env*
 node_modules
-.next
-out
+dist
+.astro
 .git
-.vercel
 docs
-tasks

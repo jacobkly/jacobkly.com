@@ -1,0 +1,296 @@
+---
+// Home. One column: the name set heavy, a lead in two tones, then plain lists
+// with a bold title, a grey line of when and where, and the text. DESIGN.md
+// says where each part came from.
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Figures from "../components/Figures.astro";
+import Icon from "../components/Icon.astro";
+import Preview from "../components/Preview.astro";
+import Project from "../components/Project.astro";
+import { person, links, now, work, projects, research, education, skills } from "../content/site";
+
+const [first, last] = person.name.split(" ");
+
+/** Resume lines mark the words to set bold with **double stars**. */
+const bold = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+/** The line on OnSight, split around the name so the name can be the link. */
+const [beforeProduct, afterProduct] = now.building.split(now.product);
+---
+
+<Base title={`${person.name}, ${person.role.toLowerCase()}`} description={person.description}>
+  <main id="main">
+    <header class="hero">
+      <h1 class="name" data-intro>
+        <span class="word"><span data-word>{first}</span></span>{" "}
+        <span class="word"><span data-word>{last}</span></span>
+      </h1>
+      <p class="lead" data-intro data-fade>
+        <span class="lead-first">{person.line}</span>{" "}
+        <span class="lead-rest">{person.focus}</span>
+      </p>
+      <ul class="icons" data-intro data-fade>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>
+                <span class="word-for">{l.name}</span>
+                <Icon name={l.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <section class="section" aria-labelledby="experience-h">
+      <h2 class="label" id="experience-h">Experience</h2>
+      <div class="entries">
+        <article class="entry">
+          <h3 class="title">{now.role}</h3>
+          <p class="meta"><a href={now.orgHref}>{now.org}</a>, {now.dates}, {now.where}</p>
+          <p>{beforeProduct}<a href={now.productHref}>{now.product}</a>{afterProduct}</p>
+          <ul class="points">
+            {
+              work.items.map((item) => (
+                <li>
+                  <p set:html={bold(item.text)} />
+                  <Figures metrics={item.metrics} />
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3 class="title">{work.intern.role}</h3>
+          <p class="meta">{now.org}, {work.intern.dates}, {work.intern.where}</p>
+          <ul class="points">
+            {
+              work.intern.points.map((point) => (
+                <li>
+                  <p set:html={bold(point)} />
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3 class="title">{research.position}</h3>
+          <p class="meta">{research.org}, {research.dates}</p>
+          <p>{research.line}</p>
+          <p>
+            {research.role} of <a href={research.href}>{research.title}</a>,{" "}
+            {`${research.venue} ${research.year}.`}
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-h">
+      <h2 class="label" id="projects-h">Projects</h2>
+      <div class="entries">
+        {projects.filter((p) => !p.earlier).map((p) => <Project project={p} />)}
+        <p class="more"><a href="/projects/">All projects</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills-h">
+      <h2 class="label" id="skills-h">Skills</h2>
+      <dl class="skills">
+        {
+          skills.groups.map((g) => (
+            <div class="skill">
+              <dt>{g.name}</dt>
+              <dd>{g.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="education-h">
+      <h2 class="label" id="education-h">Education</h2>
+      <div class="entries">
+        {
+          education.map((e) => (
+            <article class="entry">
+              <h3 class="title">{e.name}</h3>
+              <p class="meta">
+                {e.degree}, {e.year}
+              </p>
+              <p>{e.note}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+
+  <Preview />
+</Base>
+
+<style>
+  /* The hero: the name, the lead in two tones, the four links as icons. */
+  .hero {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-8) var(--section-gap);
+  }
+
+  /* Each word sits in a window it rises into. The padding keeps the window
+     from clipping the y; the negative margin takes the room back. */
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-block-end: var(--mask-pad);
+    margin-block-end: calc(-1 * var(--mask-pad));
+  }
+
+  .word > span {
+    display: inline-block;
+  }
+
+  .lead {
+    max-width: var(--measure-lead);
+    font-size: var(--step-1);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .lead-rest {
+    color: var(--fg-muted);
+  }
+
+  /* The four links. On phones a row under the lead, each a full tap target;
+     from tablets up a column down the right edge, as tall as the name and the
+     lead beside it. */
+  .icons {
+    display: flex;
+    justify-content: space-between;
+    max-width: var(--icons-row);
+    margin-inline: var(--tap-pull);
+  }
+
+  .icons a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  .icons a:hover {
+    color: var(--accent);
+  }
+
+  /* The icon's word: always there for screen readers, and on screen beside the
+     icon when it is pointed at or focused, where there is room. */
+  .word-for {
+    position: absolute;
+    inset-inline-end: 100%;
+    margin-inline-end: var(--space-2);
+    opacity: 0;
+    white-space: nowrap;
+    color: var(--fg);
+    pointer-events: none;
+    transition: opacity var(--dur-hover) var(--ease-out);
+  }
+
+  .points {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .points > li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .points :global(strong) {
+    font-weight: var(--weight-bold);
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  dt {
+    font-weight: var(--weight-bold);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  /* Tablet and up: the icons take the right edge. */
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--space-5);
+    }
+
+    .name,
+    .lead {
+      grid-column: 1;
+    }
+
+    .icons {
+      grid-area: 1 / 2 / span 2;
+      flex-direction: column;
+      margin-inline: 0 var(--tap-pull);
+    }
+  }
+
+  /* Monitor: room for two columns of skills. */
+  @media (min-width: 1024px) {
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-6);
+      max-width: none;
+    }
+  }
+
+  /* The icons' words. Any narrower and "Resume" lands on the name. */
+  @media (min-width: 1100px) {
+    .icons a:hover .word-for,
+    .icons a:focus-visible .word-for {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { startMotion, gsap, counters, dur } from "../scripts/motion";
+
+  startMotion(() => {
+    // The name rises into its windows once, word by word. The lead and the links
+    // follow it in. Nothing else on the page moves except the figures, which
+    // count to their real values on the way down.
+    const name = dur("--dur-name");
+    // --rise is in em; the lines rise that far, in pixels at the root size.
+    const root = getComputedStyle(document.documentElement);
+    const rise = parseFloat(root.getPropertyValue("--rise")) * parseFloat(root.fontSize);
+    gsap.fromTo("[data-word]", { yPercent: 105 }, { yPercent: 0, duration: name, ease: "power4.out", stagger: dur("--stagger") * 1.5 });
+    gsap.fromTo(
+      "[data-fade]",
+      { opacity: 0, y: rise },
+      { opacity: 1, y: 0, duration: dur("--dur-fade"), ease: "power2.out", stagger: dur("--stagger"), delay: name * 0.35 },
+    );
+    return counters();
+  });
+</script>
