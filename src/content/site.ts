@@ -111,13 +111,13 @@ export const work: {
           after: "2,500",
           spoken: "Sized for 2,500 sites on 250 virtual machines.",
           count: { from: 0, to: 2500 },
-          ...resume("Dec 2026"),
+          ...resume("Nov 2026"),
         },
         {
           label: "from click to production",
           after: "~34 s",
           spoken: "About 34 seconds from click to production.",
-          ...resume("Dec 2026"),
+          ...resume("Nov 2026"),
         },
       ],
     },
@@ -181,7 +181,7 @@ export const projects: Project[] = [
         after: "52 ms",
         spoken: "Search went from 2.2 seconds to 52 milliseconds.",
         count: { from: 2200, to: 52, unit: " ms" },
-        ...resume("Dec 2026"),
+        ...resume("Nov 2026"),
       },
       {
         label: "feed rerank",
@@ -189,7 +189,7 @@ export const projects: Project[] = [
         after: "28 ms",
         spoken: "Feed reranking went from 14.4 seconds to 28 milliseconds.",
         count: { from: 14400, to: 28, unit: " ms" },
-        ...resume("Dec 2026"),
+        ...resume("Nov 2026"),
       },
       {
         label: "Find page requests",
@@ -197,18 +197,19 @@ export const projects: Project[] = [
         after: "1",
         spoken: "The Find page went from 31 API requests to 1.",
         count: { from: 31, to: 1 },
-        ...resume("Dec 2026"),
+        ...resume("Nov 2026"),
       },
       {
         label: "recall@10 over genre-only",
         after: "+75%",
         spoken: "Recall at 10 is 75 percent higher than genre-only recommendations.",
         count: { from: 0, to: 75, unit: "%", prefix: "+" },
-        ...resume("Dec 2026"),
+        ...resume("Nov 2026"),
       },
     ],
   },
-  // No picture until the ministry approves one (CONTENT.md).
+  // No link until its design is finished, and no picture until the ministry
+  // approves one (CONTENT.md).
   {
     name: "Set Aflame Ministries",
     where: "Ministry",
@@ -218,7 +219,6 @@ export const projects: Project[] = [
     detail:
       "Every illustration is a block print drawn by code, and the build stops if a photo still holds location data, to protect the people in it.",
     stack: "Astro, TypeScript, GSAP, Python",
-    repo: "https://github.com/jacobkly/setaflameministries",
     metrics: [],
   },
   {
@@ -374,7 +374,7 @@ export const education = [
  * Skills section that the work on this page backs up.
  */
 export const skills = {
-  ...resume("Dec 2026"),
+  ...resume("Nov 2026"),
   groups: [
     { name: "Languages", items: "Python, Go, TypeScript, JavaScript, SQL, Dart, Java, HTML/CSS" },
     { name: "Backend and data", items: "FastAPI, chi, Node.js, REST APIs, PostgreSQL, Supabase" },

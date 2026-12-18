@@ -21,6 +21,7 @@ npm-debug.log*
 # IDEs
 .vscode/
 .idea/
+.claude/
 *.sw?
 
 # misc

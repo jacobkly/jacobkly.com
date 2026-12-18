@@ -40,5 +40,5 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - The email address lives in `person.email` only.
 - **Work:** nothing about an employer that isn't on the resume.
 - **SBC South Youth:** describe the software, never the money or the people. No amounts, totals, counts or names.
-- **Set Aflame Ministries:** say only what the ministry says publicly, and show no picture of the site until the ministry approves one.
+- **Set Aflame Ministries:** say only what the ministry says publicly. Don't link the project until its design is finished, and show no picture of it until the ministry approves one.
 - **Pictures:** strip metadata before a file goes into `public/`. Every picture in `site.ts` records its origin.
