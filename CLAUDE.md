@@ -1,11 +1,13 @@
 # CLAUDE.md
 
-Jacob Klymenko's portfolio, jacobkly.com. Astro, fully static, served by nginx in Docker on his home server.
+Jacob Klymenko's portfolio, jacobkly.com. Astro, fully static.
+
+**Never push.** A push to `main` goes live, so every push is Jacob's. Commit, then stop. This holds even when a push looks like the next step.
 
 Read these first, every session:
 
-- `DESIGN.md`: the look, where it came from, which file makes each part, the banned patterns.
-- `CONTENT.md`: voice, facts, privacy.
+- `.claude/DESIGN.md`: the look, where it came from, which file makes each part, the banned patterns.
+- `.claude/CONTENT.md`: voice, facts, privacy.
 
 ## Pages
 
@@ -31,6 +33,10 @@ npm run check:design     # Impeccable's design detector on the built pages
 npm run preview          # serve dist/ on http://localhost:4001
 npm run share-image      # redraw public/og.png after changing the name, the line or the colours
 node scripts/check-contrast.mjs --table   # the contrast ratios as a markdown table
+
+# the image, on http://localhost:8099
+docker build -t jacobkly-web .
+docker run --rm -p 8099:8080 jacobkly-web
 ```
 
 Add `?still` to any address to see it without motion, and `?theme=light` to see it in light.
@@ -49,6 +55,7 @@ For the rules Impeccable can only see in a browser, scan the dev server too: `np
 - **Phones first.** Compose at 375 px, then give 768, 1440 and 2560 px their own layouts.
 - **Nothing unfinished ships.** No placeholder text, no commented-out code, no working notes in the repo.
 - **The docs change with the code,** in the same round.
+- **The README stays minimal:** what the site is and how to run it. Nothing in the repo's docs says where or how it's hosted.
 
 ## Traps
 
@@ -74,12 +81,13 @@ A new package needs Jacob's OK and a line here saying why.
 
 ## Deploy
 
-A push to `main` goes live. It runs `.github/workflows/image.yml`: `npm ci`, `npm run build`, then the Dockerfile, pushed as `ghcr.io/jacobkly/jacobkly-web` with `:latest` and `:sha-xxxxxxx`. Watchtower on the server pulls it within a minute. nginx (no root, port 8080, `nginx.conf`) serves `dist/` behind a Cloudflare Tunnel. Rollback: run an earlier `:sha-` tag. README.md has the commands to test the image locally.
+A push to `main` goes live. It runs `.github/workflows/image.yml`: `npm ci`, `npm run build`, then the Dockerfile, pushed as `ghcr.io/jacobkly/jacobkly-web` with `:latest` and `:sha-xxxxxxx`. The live site follows `:latest`. The web server's settings are in the Dockerfile. Rollback: run an earlier `:sha-` tag.
 
 ## Never
 
 - Open `.env`. It must never reach the image (`.dockerignore` has `.env*`).
-- Push, or change Cloudflare, GitHub settings or the server. Jacob does those.
+- Push.
+- Change Cloudflare, GitHub settings or the server. Jacob does those.
 - Write to any other repo. Read only.
 
 ## Commits

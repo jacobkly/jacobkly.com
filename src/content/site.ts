@@ -68,7 +68,7 @@ export const person = {
   focus:
     "I work on both ends: Flutter and React up front, Python, Go and PostgreSQL behind, running on Azure and Docker. The backend is my favorite part.",
   email: "klymenkojacob@gmail.com",
-  /** nginx.conf sends the old address, /jacob_klymenko_resume.pdf, here. */
+  /** The Dockerfile sends the old address, /jacob_klymenko_resume.pdf, here. */
   resume: "/resume.pdf",
   /** Search results and link previews. */
   description:
