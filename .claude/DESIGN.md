@@ -40,7 +40,7 @@ Plain won because it is the simplest and reads the fastest. The others each adde
 
 ## Fixed inputs
 
-- **Palette in words:** near-black with pale ink and one grey, and one orange. Light is the same turned over.
+- **Palette in words:** near-black with pale ink and one grey, and one orange. Light is the same turned over. The only other colours are inside the projects' own logos.
 - **Contrast:** text 4.5:1, focus rings and graphics 3:1 (WCAG AA). `scripts/check-contrast.mjs` fails the build otherwise.
 - **Shape:** square corners everywhere.
 - **Type:** Libre Franklin (SIL OFL), self-hosted as one variable file. At most four font files on first load.
@@ -61,6 +61,7 @@ Plain won because it is the simplest and reads the fastest. The others each adde
 | `--measure`, `--measure-lead`, `--page-max`, `--label-col` | Line lengths, the page's width, the column of section names. |
 | `--space-1` to `--space-8`, `--gutter`, `--section-gap` | Space. The section gap is capped, so no section starts in a void. |
 | `--icon`, `--tap`, `--tap-pull` | Icons in a 44 px target, pulled back so the drawing lines up with the text. |
+| `--klyvi`, `--klyvi-ink`, `--set-aflame` | The logos' own colours. Used nowhere but inside them. |
 | `--mark`, `--mark-gap`, `--mark-drop` | A project's logo beside its name: height, distance and drop, in em, so it follows the title. |
 | `--dur-*`, `--stagger`, `--rise`, `--ease-out` | Motion. |
 
@@ -119,7 +120,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 
 - No pictures in the page itself. A project's picture shows only while its name is pointed at or focused.
 - The hover pictures are in `public/previews/`: WebP, 800 by 500, filling the frame with no bars. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
-- The projects' logos are in `src/marks/`: their own drawings, cropped to the edges and filled with `currentColor`. All in the text's one colour, because in their own colours one was a purple tile and another nearly the orange that means a link.
+- The projects' logos are in `src/marks/`: their own drawings, in their own colours, for a little colour in a black and white list. Klyvi's is a purple tile and Set Aflame's an orange flame. Klybite's and SBC South Youth's are black and white, so they follow the text through `currentColor`.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
 - The share image, `public/og.png`, is drawn by `scripts/share-image.mjs` from the tokens and the site's own words.
 - No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into `public/`.
@@ -146,6 +147,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 - **An animations switch, and a note on how the site is hosted.** Neither helps someone reading about the work.
 - **A large screenshot of Klyvi in the page.** It gave one project more room than the work. The hover picture is enough.
 - **Two and three sentence bullets for each system.** The resume has the detail.
+- **The projects' logos in one colour.** Even, but the list lost the bit of colour that makes each project its own.
 - **Keeping room for every counting number.** In a sentence the room shows as a gap. Only a number that ends its line keeps it.
 
 ## Banned patterns

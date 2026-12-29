@@ -14,7 +14,8 @@ const GRAPHIC = 3; // focus rings, large display type, graphics
 const pairs = {
   // Dark by default, light is the toggle. In each, ink and muted are the two
   // tones of all text. Signal is never text: only the underline of a link or an
-  // icon that is pointed at, and the focus ring.
+  // icon that is pointed at, and the focus ring. Klyvi's logo is a tile, so its
+  // pair is the drawing on the tile.
   "src/styles/tokens.css": [
     ["dark-ink", "dark", "text"],
     ["dark-muted", "dark", "text"],
@@ -24,6 +25,9 @@ const pairs = {
     ["muted", "paper", "text"],
     ["paper", "ink", "text"],
     ["signal", "paper", "graphic"],
+    ["klyvi-ink", "klyvi", "graphic"],
+    ["set-aflame", "dark", "graphic"],
+    ["set-aflame", "paper", "graphic"],
   ],
 };
 

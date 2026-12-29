@@ -40,6 +40,11 @@
   /* The one mark: link underlines and icons when pointed at, and the focus
      ring. Never text. The same in both themes. */
   --signal: #f24a00;
+  /* The projects' logos, in the colours they have on their own sites. Used only
+     inside those logos. Klybite's and SBC South Youth's follow the text. */
+  --klyvi: #7008e7;
+  --klyvi-ink: #ffffff;
+  --set-aflame: #f4500a;
 
   /* One family, Libre Franklin. No mono. */
   --font-text: "Libre Franklin Variable", "Franklin Fallback", sans-serif;
