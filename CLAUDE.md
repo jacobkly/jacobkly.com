@@ -17,7 +17,7 @@ Read these first, every session:
 | `/projects/` | `src/pages/projects.astro` |
 | any unknown address | `src/pages/404.astro`, the only page with `noindex` |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` |
-| `/resume.pdf`, `/og.png`, `/robots.txt` | `public/` |
+| `/resume.pdf`, `/og.png`, `/robots.txt`, the icons | `public/` |
 
 `src/layouts/Base.astro` is the shell of every page: head, theme button, column and footer.
 

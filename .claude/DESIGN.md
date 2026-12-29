@@ -122,6 +122,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 - The hover pictures are in `public/previews/`: WebP, 800 by 500, filling the frame with no bars. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
 - The projects' logos are in `src/marks/`: their own drawings, in their own colours, for a little colour in a black and white list. Klyvi's is a purple tile and Set Aflame's an orange flame. Klybite's and SBC South Youth's are black and white, so they follow the text through `currentColor`.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
+- The site's icon is `public/favicon.svg`: a J and a K sharing one upright, pale ink on the dark ground. Its edges sit on whole pixels at 16 px. `favicon.ico` holds it at 16, 32 and 48 px for older browsers, and `apple-touch-icon.png` at 180 px with more room around it, because phones round the corners. Change all three together.
 - The share image, `public/og.png`, is drawn by `scripts/share-image.mjs` from the tokens and the site's own words.
 - No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into `public/`.
 
@@ -147,6 +148,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 - **An animations switch, and a note on how the site is hosted.** Neither helps someone reading about the work.
 - **A large screenshot of Klyvi in the page.** It gave one project more room than the work. The hover picture is enough.
 - **Two and three sentence bullets for each system.** The resume has the detail.
+- **Other icons for the site:** a j with an orange dot, a J in four blocks, a fir tree and Mount Rainier. The initials say whose site it is, and read best at tab size.
 - **The projects' logos in one colour.** Even, but the list lost the bit of colour that makes each project its own.
 - **Keeping room for every counting number.** In a sentence the room shows as a gap. Only a number that ends its line keeps it.
 

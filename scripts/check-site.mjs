@@ -94,7 +94,7 @@ const sitemap = existsSync(join(dist, "sitemap.xml")) ? readFileSync(join(dist, 
 const listed = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const u of indexable) if (!listed.includes(u)) fail("sitemap.xml", `${u} is missing`);
 for (const u of listed) if (!indexable.includes(u)) fail("sitemap.xml", `${u} is not a page`);
-for (const f of ["robots.txt", "resume.pdf", "favicon.ico"]) if (!files.includes(f)) fail("dist", `${f} is missing`);
+for (const f of ["robots.txt", "resume.pdf", "favicon.ico", "favicon.svg", "apple-touch-icon.png"]) if (!files.includes(f)) fail("dist", `${f} is missing`);
 for (const f of files) if (/(^|\/)\.env|page-check\.js$|\.map$/.test(f)) fail("dist", `${f} must not be published`);
 
 if (problems.length) {
