@@ -252,7 +252,7 @@ export const projects: Project[] = [
     repo: "https://github.com/jacobkly/sbc-south-youth",
     preview: {
       src: "/previews/sbc-south-youth.webp",
-      origin: "Screenshot of the public sign-in page, taken 2026-12-18.",
+      origin: "Screenshot of the finance dashboard on sample data, taken 2026-12-29. The picture says so.",
       width: 800,
       height: 500,
     },

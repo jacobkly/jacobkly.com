@@ -39,6 +39,6 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - Location is "Greater Seattle area". No age, no phone number, no street address.
 - The email address lives in `person.email` only.
 - **Work:** nothing about an employer that isn't on the resume.
-- **SBC South Youth:** describe the software, never the money or the people. No amounts, totals, counts or names.
+- **SBC South Youth:** describe the software, never the money or the people. No amounts, totals, counts or names. Its picture runs on sample data, with "Sample data" written on it.
 - **Set Aflame Ministries:** say only what the ministry says publicly. The project is linked and marked in progress. Its picture is the block print on the first screen, never a photo from the field.
 - **Pictures:** strip metadata before a file goes into `public/`. Every picture in `site.ts` records its origin.
