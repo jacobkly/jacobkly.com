@@ -169,7 +169,7 @@ export const projects: Project[] = [
     status: "live",
     line: "Tells you what to watch tonight and why it picked it, and tracks what you've watched, down to the season.",
     detail:
-      "A Go API and a Next.js client around a tiered recommender with MMR diversity reranking. Both run in Docker on my home server, reachable only through a Cloudflare Tunnel.",
+      "A Go API and a Next.js client around a tiered recommender with MMR diversity reranking. Watch history comes in from Letterboxd, Trakt or a CSV file.",
     stack: "Go, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, Cloudflare Tunnel",
     href: "https://klyvi.net",
     preview: {
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     status: "wip",
     line: "A website designed to connect people to a Christian ministry that plants churches overseas. It tells its story through block print art, starting in the dark and getting warmer as you scroll.",
     detail:
-      "Every illustration is a block print drawn by code, and the build stops if a photo still holds location data, to protect the people in it.",
+      "Every illustration is an original block print, drawn by a custom Python program.",
     stack: "Astro, TypeScript, GSAP, Python",
     href: "https://setaflame.jacobkly.com",
     preview: {
@@ -238,8 +238,9 @@ export const projects: Project[] = [
     dates: "Nov 2026 to now",
     status: "live",
     line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with King County.",
+    // 99.1% of 10,453: klybite's documentation/methodology.md, Nov 2026 data.
     detail:
-      "A daily Python pipeline turns public inspection records into one open A to D rating, shown next to the health department's own result. Every number links back to its source.",
+      "A daily Python pipeline turns public inspection records into one open A to D rating, shown next to the health department's own result. Its data reproduces King County's own ratings for 99.1% of 10,453 places.",
     stack: "Python, FastAPI, PostgreSQL, PostGIS, Docker",
     href: "https://klybite.com",
     repo: "https://github.com/jacobkly/klybite",
@@ -258,8 +259,9 @@ export const projects: Project[] = [
     dates: "Sep 2026 to now",
     status: "live",
     line: "The finance platform and leader portal my church's youth ministry runs on every day. Reimbursements go from receipt photo to approval to report, and leaders manage events, photos and attendance.",
+    // 1,473 tests planned in the repo's supabase/tests, counted 2026-12-29.
     detail:
-      "Every permission is enforced inside Postgres across 6 stacked roles, with separation of duties on approvals and an append-only audit trail written by triggers, all tested with pgTAP in CI.",
+      "Every permission is enforced inside Postgres across 6 roles, with separation of duties on approvals and an append-only audit trail, covered by more than 1,400 pgTAP tests in CI.",
     stack: "Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL",
     repo: "https://github.com/jacobkly/sbc-south-youth",
     preview: {
@@ -316,7 +318,7 @@ export const projects: Project[] = [
     status: "done",
     line: "A marketplace for UW Tacoma students, built as 4 microservices.",
     detail:
-      "As backend lead I led 9 backend developers, and designed the Supabase PostgreSQL schema and the Google OAuth 2.0 sign-in.",
+      "Led 9 backend developers and designed the Supabase PostgreSQL schema.",
     stack: "TypeScript, React, Node.js, Express, PostgreSQL, Supabase, Docker, AWS S3",
     repo: "https://github.com/TechStartupClub/UMarket",
     metrics: [],
@@ -326,7 +328,7 @@ export const projects: Project[] = [
     dates: "Sep to Dec 2024",
     earlier: true,
     status: "done",
-    line: "A personal finance dashboard with sign-in, live stock prices from the Alpha Vantage API and watchlists.",
+    line: "A personal finance dashboard with watchlists and live stock prices from the Alpha Vantage API.",
     stack: "JavaScript, React, Node.js, Express, PostgreSQL",
     metrics: [],
   },
@@ -336,7 +338,7 @@ export const projects: Project[] = [
     dates: "Sep to Dec 2024",
     earlier: true,
     status: "done",
-    line: "A maze game where every door opens with a trivia question. I led the front end on a team of three.",
+    line: "A maze game where every door opens with a trivia question. Led the front end on a team of three.",
     stack: "Java, Java Swing, SQLite",
     repo: "https://github.com/jacobkly/christmas-trivia-maze",
     metrics: [],
