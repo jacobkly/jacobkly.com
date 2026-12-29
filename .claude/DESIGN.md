@@ -112,12 +112,12 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 
 - Links are prefetched as they scroll into view, so the next page opens at once. There is no page transition and no loader, because nothing takes long enough to need one.
 - The page doesn't move when the font arrives: `Franklin Fallback` in `tokens.css` sizes the local font to match.
-- The styles are inlined in each page. Pictures below the first screen load late.
+- The styles are inlined in each page. The hover pictures load once the projects are about a screen away, and only where there is a mouse.
 
 ## Imagery
 
-- Klyvi's screenshot is the only picture in the page itself, because it is the one product that is live for everyone.
-- The hover pictures are in `public/previews/`. Their origin is recorded in `site.ts`.
+- No pictures in the page itself. A project's picture shows only while its name is pointed at or focused.
+- The hover pictures are in `public/previews/`: WebP, 800 by 500, filling the frame with no bars. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
 - The share image, `public/og.png`, is drawn by `scripts/share-image.mjs` from the tokens and the site's own words.
 - No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into `public/`.
@@ -141,7 +141,8 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 - **A timeline.** Every entry already carries its dates.
 - **A portrait.** LinkedIn has one.
 - **Text links in the hero.** They left the right side empty; the icon column fills it.
-- **An animations switch, and a note on how the site is hosted.** Neither helps someone reading about the work. The README covers hosting.
+- **An animations switch, and a note on how the site is hosted.** Neither helps someone reading about the work.
+- **A large screenshot of Klyvi in the page.** It gave one project more room than the work. The hover picture is enough.
 - **Two and three sentence bullets for each system.** The resume has the detail.
 - **Keeping room for every counting number.** In a sentence the room shows as a gap. Only a number that ends its line keeps it.
 
