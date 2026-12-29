@@ -25,7 +25,7 @@ export type Metric = Source & {
   count?: Count;
 };
 
-export type Image = { src: string; alt: string; origin: string; width: number; height: number };
+export type Picture = { src: string; origin: string; width: number; height: number };
 
 export type Project = {
   name: string;
@@ -39,9 +39,8 @@ export type Project = {
   href?: string;
   repo?: string;
   metrics: Metric[];
-  image?: Image;
   /** The picture that follows the cursor over the name. Decoration, so no alt. */
-  preview?: Omit<Image, "alt">;
+  preview?: Picture;
   /** Older or smaller work: left off home, one short entry each on /projects. */
   earlier?: boolean;
   /** Who it was for, in a word or two. */
@@ -149,9 +148,9 @@ export const work: {
 };
 
 /**
- * Newest first by start date, with Klyvi on top: it is live and ongoing. Start
+ * Newest first by start date, with Klyvi on top as the main product. Start
  * dates are each repo's first commit, or the resume's where it has one.
- * Klybite's line names a county only once its data is in.
+ * Klybite's line names a county only once klybite.com covers it.
  */
 export const projects: Project[] = [
   {
@@ -164,16 +163,9 @@ export const projects: Project[] = [
       "A Go API and a Next.js client around a tiered recommender with MMR diversity reranking. Both run in Docker on my home server, reachable only through a Cloudflare Tunnel.",
     stack: "Go, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, Cloudflare Tunnel",
     href: "https://klyvi.net",
-    image: {
-      src: "/klyvi.jpg",
-      alt: "Klyvi's home page: the headline \"Stop scrolling. Start watching.\" above a row of movie posters.",
-      origin: "Screenshot of klyvi.net, taken 2026-12-17. Posters belong to their studios.",
-      width: 1200,
-      height: 750,
-    },
     preview: {
       src: "/previews/klyvi.webp",
-      origin: "Screenshot of klyvi.net/explore, taken 2026-12-18. Posters belong to their studios.",
+      origin: "Screenshot of klyvi.net, taken 2026-12-29. The film belongs to its studio.",
       width: 800,
       height: 500,
     },
@@ -211,8 +203,6 @@ export const projects: Project[] = [
       },
     ],
   },
-  // No link until its design is finished, and no picture until the ministry
-  // approves one (CONTENT.md).
   {
     name: "Set Aflame Ministries",
     where: "Ministry",
@@ -222,21 +212,29 @@ export const projects: Project[] = [
     detail:
       "Every illustration is a block print drawn by code, and the build stops if a photo still holds location data, to protect the people in it.",
     stack: "Astro, TypeScript, GSAP, Python",
+    href: "https://setaflame.jacobkly.com",
+    preview: {
+      src: "/previews/set-aflame.webp",
+      origin: "Screenshot of setaflame.jacobkly.com, taken 2026-12-29. A block print, no photo.",
+      width: 800,
+      height: 500,
+    },
     metrics: [],
   },
   {
     name: "Klybite",
     where: "Own product",
-    dates: "Nov 2026",
-    status: "wip",
-    line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with King and Snohomish counties.",
+    dates: "Nov 2026 to now",
+    status: "live",
+    line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with King County.",
     detail:
-      "A daily Python pipeline turns each county's public records into one open A to D rating, so places can be compared across counties. Every number links back to its source.",
+      "A daily Python pipeline turns public inspection records into one open A to D rating, shown next to the health department's own result. Every number links back to its source.",
     stack: "Python, FastAPI, PostgreSQL, PostGIS, Docker",
+    href: "https://klybite.com",
     repo: "https://github.com/jacobkly/klybite",
     preview: {
       src: "/previews/klybite.webp",
-      origin: "Screenshot of Klybite on its test data, taken 2026-12-18. Map by OpenFreeMap, data from OpenStreetMap.",
+      origin: "Screenshot of klybite.com, taken 2026-12-29.",
       width: 800,
       height: 500,
     },
@@ -270,7 +268,7 @@ export const projects: Project[] = [
     repo: "https://github.com/NickJordan-BE/UHealth",
     preview: {
       src: "/previews/uhealth.webp",
-      origin: "Chest X-ray from the previous site's project card.",
+      origin: "Chest X-ray from the previous site's project card, cropped to fill the frame and toned like film.",
       width: 800,
       height: 500,
     },

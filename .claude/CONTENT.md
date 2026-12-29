@@ -26,12 +26,12 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 
 ## Projects
 
-- **Order:** newest first by start date, with Klyvi on top because it is live and ongoing.
+- **Order:** newest first by start date, with Klyvi on top as the main product.
 - **Home** shows what each recent project is in a sentence or two, with at most two figures and nothing on the stack.
 - **`/projects`** shows everything: `detail`, every figure and the stack. Entries with `earlier: true` are left off home and listed there under "Earlier".
 - A project without a public link renders its name as plain text.
 - `status` reads "Live", "In progress" or "Finished".
-- Klybite names a county only once its data is in.
+- Klybite names a county only once klybite.com says it covers it.
 
 ## Names and privacy
 
@@ -40,5 +40,5 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - The email address lives in `person.email` only.
 - **Work:** nothing about an employer that isn't on the resume.
 - **SBC South Youth:** describe the software, never the money or the people. No amounts, totals, counts or names.
-- **Set Aflame Ministries:** say only what the ministry says publicly. Don't link the project until its design is finished, and show no picture of it until the ministry approves one.
+- **Set Aflame Ministries:** say only what the ministry says publicly. The project is linked and marked in progress. Its picture is the block print on the first screen, never a photo from the field.
 - **Pictures:** strip metadata before a file goes into `public/`. Every picture in `site.ts` records its origin.
