@@ -4,6 +4,7 @@
 // smaller, with its name at body size. The picture shows only while the name is
 // pointed at or focused (Preview.astro).
 import Figures from "./Figures.astro";
+import ProjectMark from "./ProjectMark.astro";
 import { statusLabel, type Project } from "../content/site";
 
 interface Props {
@@ -21,6 +22,7 @@ const metrics = full ? p.metrics : p.metrics.slice(0, 2);
 <article class:list={["entry", p.earlier && "earlier"]}>
   <h3 class="title">
     {href ? <a href={href} target="_blank" rel="noopener" data-preview={p.preview?.src}>{p.name}</a> : p.name}
+    {p.mark && <ProjectMark name={p.mark} />}
   </h3>
   <p class="meta">{meta}</p>
   <p>{p.line}</p>

@@ -61,6 +61,7 @@ Plain won because it is the simplest and reads the fastest. The others each adde
 | `--measure`, `--measure-lead`, `--page-max`, `--label-col` | Line lengths, the page's width, the column of section names. |
 | `--space-1` to `--space-8`, `--gutter`, `--section-gap` | Space. The section gap is capped, so no section starts in a void. |
 | `--icon`, `--tap`, `--tap-pull` | Icons in a 44 px target, pulled back so the drawing lines up with the text. |
+| `--mark`, `--mark-gap`, `--mark-drop` | A project's logo beside its name: height, distance and drop, in em, so it follows the title. |
 | `--dur-*`, `--stagger`, `--rise`, `--ease-out` | Motion. |
 
 | Theme | Ground | Ink | Grey | Hairline | Ink on ground | Grey on ground | Orange on ground |
@@ -81,7 +82,7 @@ Rules:
 - **Sections** (`.section` in `base.css`): a hairline, the section's name, then its entries. From 1024 px the name sits in a column on the left.
 - **Entries** (`.entry`): a bold title, a grey line of where and when, then the text. The same for a job, a project and a school.
 - **Figures** (`Figures.astro`): short lines under the sentence they prove, the number in bold. A number never parts from its unit.
-- **Projects** (`Project.astro`): home shows the line and at most two figures. `full`, used on `/projects`, adds how it is built, every figure and the stack in one grey line. Earlier work is set smaller.
+- **Projects** (`Project.astro`): home shows the line and at most two figures. `full`, used on `/projects`, adds how it is built, every figure and the stack in one grey line. Earlier work is set smaller. A project with a logo shows it after its name (`ProjectMark.astro`), so every name still starts on the same edge and one without a logo leaves no hole.
 - **Other pages** (`PageTop.astro`): a bar with the name, the resume and email, then the page's title set like the name on home.
 - **Links:** underlined in grey. Pointed at, the line turns orange and thickens. Another site, a project or the resume opens in a new tab; the site's own pages and email open in place. `check:site` fails a link to another site without it.
 - **Ultrawide:** from 2000 px everything grows by a quarter.
@@ -118,6 +119,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 
 - No pictures in the page itself. A project's picture shows only while its name is pointed at or focused.
 - The hover pictures are in `public/previews/`: WebP, 800 by 500, filling the frame with no bars. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
+- The projects' logos are in `src/marks/`: their own drawings, cropped to the edges and filled with `currentColor`. All in the text's one colour, because in their own colours one was a purple tile and another nearly the orange that means a link.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
 - The share image, `public/og.png`, is drawn by `scripts/share-image.mjs` from the tokens and the site's own words.
 - No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into `public/`.
@@ -171,4 +173,4 @@ Also banned here:
 - Geist, Satoshi, Clash Display, Space Grotesk, Instrument Serif and Bricolage Grotesque.
 - Fonts, corners or navigation that change between pages.
 
-On number 11: the site's icons are links, not decoration, and each one has its word.
+On number 11: the site's icons are links, not decoration, and each one has its word. The logos beside the projects are the projects' own, never picked from a set.

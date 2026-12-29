@@ -81,6 +81,11 @@
   --icon: 1.5rem;
   --tap: 2.75rem;
   --tap-pull: calc((var(--icon) - var(--tap)) / 2);
+  /* A project's logo after its name: a little taller than a capital, and
+     dropped to sit on the same middle line. In em, so it follows the title. */
+  --mark: 1.1em;
+  --mark-gap: 0.35em;
+  --mark-drop: -0.19em;
   /* The four icons in a row on phones: spread out, but still one group. */
   --icons-row: 18rem;
 

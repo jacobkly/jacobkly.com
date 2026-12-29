@@ -41,6 +41,8 @@ export type Project = {
   metrics: Metric[];
   /** The picture that follows the cursor over the name. Decoration, so no alt. */
   preview?: Picture;
+  /** Its own logo, drawn after the name (ProjectMark.astro). */
+  mark?: "klyvi" | "set-aflame" | "klybite" | "sbc-south-youth";
   /** Older or smaller work: left off home, one short entry each on /projects. */
   earlier?: boolean;
   /** Who it was for, in a word or two. */
@@ -155,6 +157,7 @@ export const work: {
 export const projects: Project[] = [
   {
     name: "Klyvi",
+    mark: "klyvi",
     where: "Own product",
     dates: "Jul 2025 to now",
     status: "live",
@@ -205,6 +208,7 @@ export const projects: Project[] = [
   },
   {
     name: "Set Aflame Ministries",
+    mark: "set-aflame",
     where: "Ministry",
     dates: "Dec 2026",
     status: "wip",
@@ -223,6 +227,7 @@ export const projects: Project[] = [
   },
   {
     name: "Klybite",
+    mark: "klybite",
     where: "Own product",
     dates: "Nov 2026 to now",
     status: "live",
@@ -242,6 +247,7 @@ export const projects: Project[] = [
   },
   {
     name: "SBC South Youth",
+    mark: "sbc-south-youth",
     where: "My church",
     dates: "Sep 2026 to now",
     status: "live",

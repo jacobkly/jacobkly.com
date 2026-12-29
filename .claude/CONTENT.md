@@ -30,6 +30,7 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - **Home** shows what each recent project is in a sentence or two, with at most two figures and nothing on the stack.
 - **`/projects`** shows everything: `detail`, every figure and the stack. Entries with `earlier: true` are left off home and listed there under "Earlier".
 - A project without a public link renders its name as plain text.
+- `mark` is the project's own logo. A project that has none gets none.
 - `status` reads "Live", "In progress" or "Finished".
 - Klybite names a county only once klybite.com says it covers it.
 

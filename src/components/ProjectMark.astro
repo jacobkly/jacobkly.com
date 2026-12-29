@@ -1,0 +1,38 @@
+---
+// A project's own logo after its name, in the text's one colour. The drawings
+// in src/marks/ are the projects' own, cropped to their edges. Decoration: the
+// name beside it says it.
+import Klybite from "../marks/klybite.svg";
+import Klyvi from "../marks/klyvi.svg";
+import SbcSouthYouth from "../marks/sbc-south-youth.svg";
+import SetAflame from "../marks/set-aflame.svg";
+import type { Project } from "../content/site";
+
+interface Props {
+  name: NonNullable<Project["mark"]>;
+}
+
+const marks = {
+  klyvi: Klyvi,
+  "set-aflame": SetAflame,
+  klybite: Klybite,
+  "sbc-south-youth": SbcSouthYouth,
+};
+const Mark = marks[Astro.props.name];
+---
+
+<span class="mark" aria-hidden="true"><Mark /></span>
+
+<style>
+  .mark {
+    display: inline-block;
+    margin-inline-start: var(--mark-gap);
+    vertical-align: var(--mark-drop);
+    line-height: 0;
+  }
+
+  .mark :global(svg) {
+    width: auto;
+    height: var(--mark);
+  }
+</style>
