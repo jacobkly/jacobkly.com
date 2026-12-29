@@ -83,7 +83,7 @@ Rules:
 - **Figures** (`Figures.astro`): short lines under the sentence they prove, the number in bold. A number never parts from its unit.
 - **Projects** (`Project.astro`): home shows the line and at most two figures. `full`, used on `/projects`, adds how it is built, every figure and the stack in one grey line. Earlier work is set smaller.
 - **Other pages** (`PageTop.astro`): a bar with the name, the resume and email, then the page's title set like the name on home.
-- **Links:** underlined in grey. Pointed at, the line turns orange and thickens.
+- **Links:** underlined in grey. Pointed at, the line turns orange and thickens. Another site, a project or the resume opens in a new tab; the site's own pages and email open in place. `check:site` fails a link to another site without it.
 - **Ultrawide:** from 2000 px everything grows by a quarter.
 
 ## Finding your way
@@ -103,7 +103,7 @@ GSAP, started only through `startMotion()` in `src/scripts/motion.ts`. The finis
 
 - **On load:** the name rises out of its line once, word by word, and the lead and the icons fade up just after it.
 - **Figures** (`Count.astro`): a number waits at its old value until it is about 70% of the way down the screen, then counts to the real one. Screen readers get a plain sentence instead.
-- **Projects** (`preview.ts`, `Preview.astro`): over a project's name, its picture appears above and to the right of the cursor and trails it. It stays inside the window. Keyboard focus shows it beside the name, and Escape puts it away. Touch screens never show or load it.
+- **Projects** (`preview.ts`, `Preview.astro`): over a project's name, its picture appears above and to the right of the cursor and trails it. It stays inside the window. Keyboard focus shows it beside the name, and Escape or leaving the tab puts it away. Touch screens never show or load it.
 - **Hover:** underlines and icons turn orange.
 
 Nothing else moves. No smooth-scroll library, no parallax, no fade per section.

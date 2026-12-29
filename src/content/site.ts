@@ -75,12 +75,15 @@ export const person = {
     "Full stack software engineer in the Greater Seattle area, working in Flutter, React, Python, Go, PostgreSQL and Azure. Experience, projects and resume.",
 };
 
-/** Icons in the hero, with their words in the top bar and in Contact. */
+/**
+ * Icons in the hero, with their words in the top bar and in Contact. `newTab`:
+ * anything that isn't a page of this site opens beside it.
+ */
 export const links = [
-  { name: "Resume", href: person.resume, icon: "resume" },
-  { name: "Email", href: `mailto:${person.email}`, icon: "email" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/jacob-kly", icon: "linkedin" },
-  { name: "GitHub", href: "https://github.com/jacobkly", icon: "github" },
+  { name: "Resume", href: person.resume, icon: "resume", newTab: true },
+  { name: "Email", href: `mailto:${person.email}`, icon: "email", newTab: false },
+  { name: "LinkedIn", href: "https://linkedin.com/in/jacob-kly", icon: "linkedin", newTab: true },
+  { name: "GitHub", href: "https://github.com/jacobkly", icon: "github", newTab: true },
 ] as const;
 
 export const now = {

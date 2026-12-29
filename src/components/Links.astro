@@ -20,7 +20,7 @@ const { names, compact = false } = Astro.props;
       .filter((l) => names.includes(l.name))
       .map((l) => (
         <li>
-          <a href={l.href}>
+          <a href={l.href} target={l.newTab ? "_blank" : undefined} rel={l.newTab ? "noopener" : undefined}>
             <Icon name={l.icon} /> <span>{l.name}</span>
           </a>
         </li>

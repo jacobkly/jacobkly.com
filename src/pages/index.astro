@@ -39,7 +39,7 @@ const [beforeProduct, afterProduct] = now.building.split(now.product);
         {
           links.map((l) => (
             <li>
-              <a href={l.href}>
+              <a href={l.href} target={l.newTab ? "_blank" : undefined} rel={l.newTab ? "noopener" : undefined}>
                 <span class="word-for">{l.name}</span>
                 <Icon name={l.icon} />
               </a>
@@ -54,8 +54,8 @@ const [beforeProduct, afterProduct] = now.building.split(now.product);
       <div class="entries">
         <article class="entry">
           <h3 class="title">{now.role}</h3>
-          <p class="meta"><a href={now.orgHref}>{now.org}</a>, {now.dates}, {now.where}</p>
-          <p>{beforeProduct}<a href={now.productHref}>{now.product}</a>{afterProduct}</p>
+          <p class="meta"><a href={now.orgHref} target="_blank" rel="noopener">{now.org}</a>, {now.dates}, {now.where}</p>
+          <p>{beforeProduct}<a href={now.productHref} target="_blank" rel="noopener">{now.product}</a>{afterProduct}</p>
           <ul class="points">
             {
               work.items.map((item) => (
@@ -87,7 +87,7 @@ const [beforeProduct, afterProduct] = now.building.split(now.product);
           <p class="meta">{research.org}, {research.dates}</p>
           <p>{research.line}</p>
           <p>
-            {research.role} of <a href={research.href}>{research.title}</a>,{" "}
+            {research.role} of <a href={research.href} target="_blank" rel="noopener">{research.title}</a>,{" "}
             {`${research.venue} ${research.year}.`}
           </p>
         </article>

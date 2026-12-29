@@ -131,6 +131,6 @@ export function previews(): void {
     { passive: true },
   );
   addEventListener("keydown", (e) => e.key === "Escape" && hide());
-  // Coming back with the back button shouldn't find a picture still up.
-  addEventListener("pagehide", hide);
+  // A project opens in a new tab. Coming back shouldn't find its picture still up.
+  document.addEventListener("visibilitychange", () => document.hidden && hide());
 }

@@ -78,6 +78,9 @@ for (const file of pages) {
     if (w !== 1200 || h !== 630) fail(page, `share image is ${w}x${h}, not 1200x630`);
   }
 
+  for (const [tag, href] of body.matchAll(/<a\s[^>]*?href="(https?:[^"]*)"[^>]*>/g))
+    if (!tag.includes('target="_blank"')) fail(page, `${href} should open in a new tab`);
+
   for (const [, raw] of body.matchAll(/\s(?:href|src|data-preview)="([^"]*)"/g)) {
     const link = decode(raw);
     if (/^(https?:|mailto:|data:)/.test(link)) continue;

@@ -20,7 +20,7 @@ const metrics = full ? p.metrics : p.metrics.slice(0, 2);
 
 <article class:list={["entry", p.earlier && "earlier"]}>
   <h3 class="title">
-    {href ? <a href={href} data-preview={p.preview?.src}>{p.name}</a> : p.name}
+    {href ? <a href={href} target="_blank" rel="noopener" data-preview={p.preview?.src}>{p.name}</a> : p.name}
   </h3>
   <p class="meta">{meta}</p>
   <p>{p.line}</p>
