@@ -119,12 +119,12 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 ## Imagery
 
 - No pictures in the page itself. A project's picture shows only while its name is pointed at or focused.
-- The hover pictures are in `public/previews/`: WebP, 800 by 500, filling the frame with no bars. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
+- The hover pictures are in `src/previews/`: WebP, 800 by 500, filling the frame with no bars. `site.ts` imports them, so each one's address changes when the picture does and no cache can show an old one. Don't put them in `public/`, where the address stays the same. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
 - The projects' logos are in `src/marks/`: their own drawings, in their own colours, for a little colour in a black and white list. Klyvi's is a purple tile and Set Aflame's an orange flame. Klybite's and SBC South Youth's are black and white, so they follow the text through `currentColor`.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
 - The site's icon is `public/favicon.svg`: a J and a K sharing one upright, pale ink on the dark ground. Its edges sit on whole pixels at 16 px. `favicon.ico` holds it at 16, 32 and 48 px for older browsers, and `apple-touch-icon.png` at 180 px with more room around it, because phones round the corners. Change all three together.
 - The share image, `public/og.png`, is drawn by `scripts/share-image.mjs` from the tokens and the site's own words.
-- No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into `public/`.
+- No portrait, no stock photos, no generated pictures. Metadata is stripped before a file goes into the repo.
 
 ## Known compromises
 

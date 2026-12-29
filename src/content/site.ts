@@ -2,6 +2,12 @@
 // Rules (see CONTENT.md): no em dashes, no invented facts, every metric has a
 // source and a date. A fact that isn't known is left out.
 
+import klybite from "../previews/klybite.webp";
+import klyvi from "../previews/klyvi.webp";
+import sbcSouthYouth from "../previews/sbc-south-youth.webp";
+import setAflame from "../previews/set-aflame.webp";
+import uhealth from "../previews/uhealth.webp";
+
 export type Source = { source: string; date: string };
 
 /** How a number counts up or down when it scrolls into view. */
@@ -167,7 +173,7 @@ export const projects: Project[] = [
     stack: "Go, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, Cloudflare Tunnel",
     href: "https://klyvi.net",
     preview: {
-      src: "/previews/klyvi.webp",
+      src: klyvi.src,
       origin: "Screenshot of klyvi.net, taken 2026-12-29. The film belongs to its studio.",
       width: 800,
       height: 500,
@@ -218,7 +224,7 @@ export const projects: Project[] = [
     stack: "Astro, TypeScript, GSAP, Python",
     href: "https://setaflame.jacobkly.com",
     preview: {
-      src: "/previews/set-aflame.webp",
+      src: setAflame.src,
       origin: "Screenshot of setaflame.jacobkly.com, taken 2026-12-29. A block print, no photo.",
       width: 800,
       height: 500,
@@ -238,7 +244,7 @@ export const projects: Project[] = [
     href: "https://klybite.com",
     repo: "https://github.com/jacobkly/klybite",
     preview: {
-      src: "/previews/klybite.webp",
+      src: klybite.src,
       origin: "Screenshot of klybite.com, taken 2026-12-29.",
       width: 800,
       height: 500,
@@ -257,7 +263,7 @@ export const projects: Project[] = [
     stack: "Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL",
     repo: "https://github.com/jacobkly/sbc-south-youth",
     preview: {
-      src: "/previews/sbc-south-youth.webp",
+      src: sbcSouthYouth.src,
       origin: "Screenshot of the finance dashboard on sample data, taken 2026-12-29. The picture says so.",
       width: 800,
       height: 500,
@@ -273,7 +279,7 @@ export const projects: Project[] = [
     stack: "Python, TensorFlow, Streamlit, SQLite",
     repo: "https://github.com/NickJordan-BE/UHealth",
     preview: {
-      src: "/previews/uhealth.webp",
+      src: uhealth.src,
       origin: "Chest X-ray from the previous site's project card, cropped to fill the frame and toned like film.",
       width: 800,
       height: 500,
