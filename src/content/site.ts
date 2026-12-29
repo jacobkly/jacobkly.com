@@ -87,7 +87,7 @@ export const now = {
   org: "Junt Industries",
   orgHref: "https://www.juntindustries.com/",
   product: "OnSight",
-  productHref: "https://onsiterealestate.com/",
+  productHref: "https://www.onsightrealestate.com/",
   role: "Full Stack Software Engineer",
   dates: "Sep 2025 to now",
   where: "Remote",
