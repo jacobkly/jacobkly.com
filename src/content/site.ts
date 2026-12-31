@@ -266,7 +266,7 @@ export const projects: Project[] = [
     repo: "https://github.com/jacobkly/sbc-south-youth",
     preview: {
       src: sbcSouthYouth.src,
-      origin: "Screenshot of the finance dashboard on sample data, taken 2026-12-29. The picture says so.",
+      origin: "Screenshot of the finance app in dark on sample data, taken 2026-12-31. The picture says so.",
       width: 800,
       height: 500,
     },
