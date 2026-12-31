@@ -43,5 +43,5 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - **Work:** nothing about an employer that isn't on the resume.
 - **SBC South Youth:** describe the software, never the money or the people. No amounts, totals, counts or names. Its picture runs on sample data, with "Sample data" written on it.
 - **Set Aflame Ministries:** say only what the ministry says publicly. The project is linked and marked in progress. Its picture is the block print on the first screen, never a photo from the field.
-- **Klybite:** its picture is the map on a wide screen, with a search and one place open. The pins show all four ratings, A to D. The open place is one with an A, so no business is singled out for a bad rating.
+- **Klybite:** its picture is the map on a wide screen (1536 px or more), with the search results on the left and one place open on the right. Narrower windows open the place on the left instead. The pins show all four ratings, A to D. The open place is one with an A, so no business is singled out for a bad rating.
 - **Pictures:** strip metadata before a file goes into the repo. Every picture in `site.ts` records its origin.
