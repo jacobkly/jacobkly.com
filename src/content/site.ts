@@ -158,7 +158,7 @@ export const work: {
 /**
  * Newest first by start date, with Klyvi on top as the main product. Start
  * dates are each repo's first commit, or the resume's where it has one.
- * Klybite's line names a county only once klybite.com covers it.
+ * Klybite's line says "Washington counties", not which ones, because more are being added.
  */
 export const projects: Project[] = [
   {
@@ -237,7 +237,7 @@ export const projects: Project[] = [
     where: "Own product",
     dates: "Nov 2026 to now",
     status: "live",
-    line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with King County.",
+    line: "Restaurant health inspections on a map, easy to read and free for everyone, starting with Washington counties.",
     // 99.1% of 10,453: klybite's documentation/methodology.md, Nov 2026 data.
     detail:
       "A daily Python pipeline turns public inspection records into one open A to D rating, shown next to the health department's own result. Its data reproduces King County's own ratings for 99.1% of 10,453 places.",

@@ -33,7 +33,7 @@ Each bullet is one sentence. It opens with "Built" or "Designed", names the syst
 - A project without a public link renders its name as plain text.
 - `mark` is the project's own logo. A project that has none gets none.
 - `status` reads "Live", "In progress" or "Finished".
-- Klybite names a county only once klybite.com says it covers it.
+- Klybite's line says "starting with Washington counties" and doesn't list them, because more are being added. Don't say it covers all of Washington until klybite.com does. King County is named only for the 99.1%, which was measured there.
 
 ## Names and privacy
 
