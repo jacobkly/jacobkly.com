@@ -40,8 +40,9 @@ export function startMotion(scene: Scene): void {
 
 /**
  * Before-and-after numbers. Each [data-count] element is set to its start
- * value when motion starts, then counts to the real value once it is about
- * 70% down the screen. On revert the printed value comes back untouched.
+ * value when motion starts, then counts to the real value as soon as all of it
+ * is on screen, so nobody stops on the old value. On revert the printed value
+ * comes back untouched.
  */
 export function counters(scope: ParentNode = document): Cleanup {
   const els = Array.from(scope.querySelectorAll<HTMLElement>("[data-count]"));
@@ -66,7 +67,7 @@ export function counters(scope: ParentNode = document): Cleanup {
       onComplete: () => {
         el.textContent = finals[i] ?? "";
       },
-      scrollTrigger: { trigger: el, start: "top 70%", once: true },
+      scrollTrigger: { trigger: el, start: "bottom bottom", once: true },
     });
   });
   return () => els.forEach((el, i) => (el.textContent = finals[i] ?? ""));

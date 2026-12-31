@@ -116,7 +116,7 @@
      figures count to their real values. Hover is the only other movement. */
   --dur-name: 800ms;
   --dur-fade: 500ms;
-  --dur-count: 1400ms;
+  --dur-count: 800ms;
   --dur-hover: 160ms;
   --dur-follow: 350ms;
   --stagger: 70ms;

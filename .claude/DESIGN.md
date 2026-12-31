@@ -104,7 +104,7 @@ None. Nothing on the site opens over the page.
 GSAP, started only through `startMotion()` in `src/scripts/motion.ts`. The finished page comes first: without JavaScript, or with `?still`, every word is in place, and motion starts from that state. It plays for everyone, whatever the system setting.
 
 - **On load:** the name rises out of its line once, word by word, and the lead and the icons fade up just after it.
-- **Figures** (`Count.astro`): a number waits at its old value until it is about 70% of the way down the screen, then counts to the real one. Screen readers get a plain sentence instead.
+- **Figures** (`Count.astro`): a number counts from its old value to the real one as soon as all of it is on screen, in 0.8 s. It starts that early so nobody stops scrolling on a "0%". Screen readers get a plain sentence instead.
 - **Projects** (`preview.ts`, `Preview.astro`): over a project's name, its picture appears above and to the right of the cursor and trails it. It stays inside the window. Keyboard focus shows it beside the name, and Escape or leaving the tab puts it away. Touch screens never show or load it.
 - **Hover:** underlines and icons turn orange.
 
