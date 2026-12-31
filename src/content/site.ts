@@ -246,7 +246,7 @@ export const projects: Project[] = [
     repo: "https://github.com/jacobkly/klybite",
     preview: {
       src: klybite.src,
-      origin: "Screenshot of klybite.com/about, taken 2026-12-29.",
+      origin: "Screenshot of klybite.com/map, a search with one place open, taken 2026-12-31.",
       width: 800,
       height: 500,
     },
