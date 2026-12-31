@@ -12,7 +12,7 @@
     position: fixed;
     inset: 0 auto auto 0;
     z-index: var(--z-preview);
-    width: var(--preview);
+    width: min(var(--preview), 100vw - 2 * var(--preview-gap));
     aspect-ratio: var(--preview-ratio);
     overflow: hidden;
     border: var(--rule) solid var(--line-color);

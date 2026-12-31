@@ -52,7 +52,11 @@ export function previews(): void {
   const toX = gsap.quickTo(box, "x", follow);
   const toY = gsap.quickTo(box, "y", follow);
 
-  /** Above and to the right of the point, so it never covers the text below the name. */
+  /**
+   * Above and to the right of the point, so it doesn't cover the text below the
+   * name. Below it when the top of the window is too close. In a window too
+   * short for either, the side with more room.
+   */
   const place = (jump: boolean) => {
     const gap = px("--preview-gap");
     const { offsetWidth: w, offsetHeight: h } = box;
@@ -60,7 +64,8 @@ export function previews(): void {
     const maxY = window.innerHeight - h - gap;
     const above = at.y - h - gap;
     const x = Math.max(gap, Math.min(at.x + gap, maxX));
-    const y = Math.max(gap, Math.min(above >= gap ? above : at.y + gap, maxY));
+    const goAbove = above >= gap || at.y > window.innerHeight / 2;
+    const y = Math.max(gap, Math.min(goAbove ? above : at.y + gap, maxY));
     if (jump || isStill()) {
       toX(x, x);
       toY(y, y);

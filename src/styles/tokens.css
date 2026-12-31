@@ -75,7 +75,7 @@
   --page-max: 72rem;
   --label-col: 13rem;
   /* The picture that follows the cursor over a project's name. */
-  --preview: 22rem;
+  --preview: 28rem;
   --preview-ratio: 16 / 10;
   --preview-gap: 1.25rem;
   --z-preview: 10;

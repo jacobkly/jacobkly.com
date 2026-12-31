@@ -105,7 +105,7 @@ GSAP, started only through `startMotion()` in `src/scripts/motion.ts`. The finis
 
 - **On load:** the name rises out of its line once, word by word, and the lead and the icons fade up just after it.
 - **Figures** (`Count.astro`): a number counts from its old value to the real one as soon as all of it is on screen, in 0.8 s. It starts that early so nobody stops scrolling on a "0%". Screen readers get a plain sentence instead.
-- **Projects** (`preview.ts`, `Preview.astro`): over a project's name, its picture appears above and to the right of the cursor and trails it. It stays inside the window. Keyboard focus shows it beside the name, and Escape or leaving the tab puts it away. Touch screens never show or load it.
+- **Projects** (`preview.ts`, `Preview.astro`): over a project's name, its picture appears above and to the right of the cursor and trails it, or below when there's more room there. It stays inside the window. Keyboard focus shows it beside the name, and Escape or leaving the tab puts it away. Touch screens never show or load it.
 - **Hover:** underlines and icons turn orange.
 
 Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
@@ -119,7 +119,7 @@ Nothing else moves. No smooth-scroll library, no parallax, no fade per section.
 ## Imagery
 
 - No pictures in the page itself. A project's picture shows only while its name is pointed at or focused.
-- The hover pictures are in `src/previews/`: WebP, 800 by 500, filling the frame with no bars. `site.ts` imports them, so each one's address changes when the picture does and no cache can show an old one. Don't put them in `public/`, where the address stays the same. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
+- The hover pictures are in `src/previews/`: WebP, 960 by 600, shown 28rem (448 px) wide, filling the frame with no bars. `site.ts` imports them, so each one's address changes when the picture does and no cache can show an old one. Don't put them in `public/`, where the address stays the same. A clear screen reads better at that size than a busy one. Their origin is recorded in `site.ts`.
 - The projects' logos are in `src/marks/`: their own drawings, in their own colours, for a little colour in a black and white list. Klyvi's is a purple tile and Set Aflame's an orange flame. Klybite's and SBC South Youth's are black and white, so they follow the text through `currentColor`.
 - The icons are inline SVG in `Icon.astro`: solid, square corners, one 24 px grid. GitHub and LinkedIn use their own marks.
 - The site's icon is `public/favicon.svg`: a J and a K sharing one upright, pale ink on the dark ground. Its edges sit on whole pixels at 16 px. `favicon.ico` holds it at 16, 32 and 48 px for older browsers, and `apple-touch-icon.png` at 180 px with more room around it, because phones round the corners. Change all three together.

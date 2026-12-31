@@ -175,8 +175,8 @@ export const projects: Project[] = [
     preview: {
       src: klyvi.src,
       origin: "Screenshot of klyvi.net, taken 2026-12-29. The film belongs to its studio.",
-      width: 800,
-      height: 500,
+      width: 960,
+      height: 600,
     },
     metrics: [
       {
@@ -226,8 +226,8 @@ export const projects: Project[] = [
     preview: {
       src: setAflame.src,
       origin: "Screenshot of setaflame.jacobkly.com, taken 2026-12-29. A block print, no photo.",
-      width: 800,
-      height: 500,
+      width: 960,
+      height: 600,
     },
     metrics: [],
   },
@@ -247,8 +247,8 @@ export const projects: Project[] = [
     preview: {
       src: klybite.src,
       origin: "Screenshot of klybite.com/map, a search with one place open, taken 2026-12-31.",
-      width: 800,
-      height: 500,
+      width: 960,
+      height: 600,
     },
     metrics: [],
   },
@@ -267,8 +267,8 @@ export const projects: Project[] = [
     preview: {
       src: sbcSouthYouth.src,
       origin: "Screenshot of the finance app in dark on sample data, taken 2026-12-31. The picture says so.",
-      width: 800,
-      height: 500,
+      width: 960,
+      height: 600,
     },
     metrics: [],
   },
@@ -283,8 +283,8 @@ export const projects: Project[] = [
     preview: {
       src: uhealth.src,
       origin: "Chest X-ray from the previous site's project card, cropped to fill the frame and toned like film.",
-      width: 800,
-      height: 500,
+      width: 960,
+      height: 600,
     },
     metrics: [
       {
